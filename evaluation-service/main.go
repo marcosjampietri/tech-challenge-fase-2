@@ -77,13 +77,17 @@ func main() {
 	// Cliente SQS (AWS SDK)
 	var sqsSvc *sqs.SQS
 	if sqsQueueURL != "" {
-		sess, err := session.NewSession(&aws.Config{Region: aws.String(awsRegion)})
-		if err != nil {
-			log.Fatalf("Não foi possível criar sessão AWS: %v", err)
-		}
-		sqsSvc = sqs.New(sess)
-		log.Println("Cliente SQS inicializado com sucesso.")
-	}
+    cfg := &aws.Config{Region: aws.String(awsRegion)}
+    if ep := os.Getenv("AWS_ENDPOINT_URL"); ep != "" {
+        cfg.Endpoint = aws.String(ep)
+    }
+    sess, err := session.NewSession(cfg)
+    if err != nil {
+        log.Fatalf("Não foi possível criar sessão AWS: %v", err)
+    }
+    sqsSvc = sqs.New(sess)
+    log.Println("Cliente SQS inicializado com sucesso.")
+}
 
 	// Cliente HTTP (com timeout)
 	httpClient := &http.Client{
