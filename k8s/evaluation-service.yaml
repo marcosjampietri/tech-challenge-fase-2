@@ -18,7 +18,7 @@ spec:
       serviceAccountName: evaluation-sa
       containers:
         - name: evaluation-service
-          image: 155950849704.dkr.ecr.us-east-1.amazonaws.com/evaluation-service:v1
+          image: 155950849704.dkr.ecr.us-east-1.amazonaws.com/tc3-repozao-evaluation:v1
           ports:
             - containerPort: 8004
           env:

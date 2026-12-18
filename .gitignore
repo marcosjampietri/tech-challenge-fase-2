@@ -11,3 +11,14 @@ evaluation-service/evaluation-service
 .DS_Store
 
 ENTREGA.md
+FASE3.md
+
+cd ~/Downloads/POSTECH/toggle-master-microservices
+cat <<'EOF' >> .gitignore
+
+# Terraform — nunca commitar
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+EOF

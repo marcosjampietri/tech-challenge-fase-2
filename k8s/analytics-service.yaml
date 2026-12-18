@@ -18,7 +18,7 @@ spec:
       serviceAccountName: analytics-sa
       containers:
         - name: analytics-service
-          image: 155950849704.dkr.ecr.us-east-1.amazonaws.com/analytics-service:v1
+          image: 155950849704.dkr.ecr.us-east-1.amazonaws.com/tc3-repozao-analytics:v1
           ports:
             - containerPort: 8005
           env:

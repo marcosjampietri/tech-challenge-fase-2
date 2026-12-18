@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: auth-service
-          image: 155950849704.dkr.ecr.us-east-1.amazonaws.com/auth-service:v1
+          image: 155950849704.dkr.ecr.us-east-1.amazonaws.com/tc3-repozao-auth:v1
           ports:
             - containerPort: 8001
           env:
